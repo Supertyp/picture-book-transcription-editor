@@ -6,12 +6,13 @@ A single-file browser-based tool for transcribing text from historical images an
 
 | File | Version | What it is |
 |---|---|---|
-| `picture-book-transcription-editor-v04.html` | **v04 — current** | Fully offline — all libraries inlined, no internet needed |
+| `picture-book-transcription-editor-v05.html` | **v05 — current** | Reliable saving, Illustrator role, metadata reset between folders |
+| `picture-book-transcription-editor-v04.html` | v04 | Fully offline — all libraries inlined, no internet needed |
 | `picture-book-transcription-editor-v03.html` | v03 | Right-side non-blocking Item Metadata panel |
 | `picture-book-transcription-editor-v02.html` | v02 | Full feature set including Folder Audit |
 | `picture-book-transcription-editor.html` | v01 | Original release; all core features, no audit screen |
 
-**Use v04** unless you have a specific reason to stay on an earlier version. The files are independent — no installation, no shared state.
+**Use v05** unless you have a specific reason to stay on an earlier version. The files are independent — no installation, no shared state.
 
 ## What it does
 
@@ -21,13 +22,13 @@ Open a folder of JPEG, PNG or PDF files, transcribe the text you see in up to th
 
 ## Getting started
 
-1. Open `picture-book-transcription-editor-v04.html` in **Google Chrome** or **Microsoft Edge** (version 86 or later).
+1. Open `picture-book-transcription-editor-v05.html` in **Google Chrome** or **Microsoft Edge** (version 86 or later).
 2. Click **Open Folder** and select the folder containing your images or PDFs.
-   - PDFs are split into one JPEG per page automatically (requires an internet connection the first time, to load the PDF.js library).
+   - PDFs are split into one JPEG per page automatically (fully offline from v04 on).
    - If a `ro-crate-metadata.json` already exists in the folder, the **Folder Audit** screen appears (see below) so you can catch any files added since the last session.
 3. Transcribe, annotate, and save.
 
-> Firefox and Safari can open the tool and edit text, but cannot write files directly — you would need to copy the generated JSON manually.
+> Firefox and Safari are not supported: they cannot open a folder or write files directly.
 
 ## Features
 
@@ -63,6 +64,18 @@ Open a folder of JPEG, PNG or PDF files, transcribe the text you see in up to th
 All data is written to `ro-crate-metadata.json` in the open [RO-Crate 1.1/1.2](https://www.researchobject.org/ro-crate/) format. The file records every image, transcription, region, crop and edited file with full provenance. It can be read by any RO-Crate-compatible tool and shared or archived alongside the images.
 
 ---
+
+## What's new in v05
+
+### More reliable saving
+- Saves now run one at a time. Previously, an autosave and a save on navigation could overlap and collide, which occasionally brought up the **Copy RO-Crate JSON** dialog.
+- A failed save is retried once automatically. If it still fails, a short message explains why and the status stays at *unsaved changes*; your work stays in the editor and is saved on the next change or **Ctrl+S**.
+- The Copy RO-Crate JSON dialog now only appears as a last resort, when a save you started yourself still fails.
+
+### Other changes
+- **Illustrator** added to the roles under People & Roles in the Item Metadata panel.
+- Opening a different folder now clears the language codes and item metadata from the previous folder, so they can no longer leak into the new crate.
+- The browser tab title shows the correct version.
 
 ## What's new in v04
 
